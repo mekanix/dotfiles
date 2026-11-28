@@ -62,6 +62,7 @@ PACKAGES="\
   unclutter \
   virtual_oss_bluetooth \
   waybar \
+  webcamd \
   wl-clipboard \
   wmctrl-fork \
   wofi \
@@ -82,6 +83,7 @@ pkg install -y ${PACKAGES}
 
 pw group mod realtime -m meka
 pw group mod video -m meka
+pw group mod webcamd -m meka
 
 echo 'dbus_enable="YES"' >${RCD}/dbus
 echo 'kld_list="amdgpu amdtemp mac_do mac_priority"' >${RCD}/kld
@@ -90,6 +92,7 @@ echo 'syncthing_user="meka"' >>${RCD}/syncthing
 echo 'seatd_enable="YES"' >>${RCD}/seatd
 echo 'pf_enable="YES"' >${RCD}/pf
 echo 'pflog_enable="YES"' >${RCD}/pflog
+echo 'webcamd_enable="YES"' >${RCD}/webcamd
 
 cat <<EOF >/etc/sysctl.conf
 #
